@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📸Photo Gallery</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      h1 {
+        margin: 30px 0 10px;
+        font-size: 2.8rem;
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: 2px;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #00c6ff;
+        }
+        to {
+          text-shadow: 0 0 25px #0072ff;
+        }
+      }
+
+      p {
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+        color: #cfe9ff;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 90%;
+        max-width: 1200px;
+      }
+
+      .photo {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        cursor: pointer;
+      }
+
+      .photo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 150, 255, 0.4);
+      }
+
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+        transition: opacity 0.4s ease;
+      }
+
+      .photo::after {
+        content: "View";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 114, 255, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: 15px;
+      }
+
+      .photo:hover::after {
+        opacity: 1;
+      }
+
+      /* ===== LIGHTBOX ===== */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+        z-index: 10;
+      }
+
+      .lightbox.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .lightbox img {
+        width: auto;
+        height: 90%;
+        max-width: 90%;
+        border-radius: 15px;
+        box-shadow: 0 0 25px rgba(0, 200, 255, 0.8);
+        animation: zoom 0.4s ease;
+        object-fit: contain;
+      }
+
+      @keyframes zoom {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        z-index: 11;
+      }
+
+      .close-btn:hover {
+        color: #00c6ff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Photo Gallery</h1>
+    <p>Click any photo to view it in full screen ✨</p>
+
+    <div class="gallery">
+      <div class="photo">
+        <img src="https://picsum.photos/id/1015/600/400" alt="Mountain" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1016/600/400" alt="Forest" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1025/600/400" alt="Dog" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1035/600/400" alt="Bridge" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1042/600/400" alt="Lake" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1050/600/400" alt="Desert" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1062/600/400" alt="City" />
+      </div>
+      <div class="photo">
+        <img src="https://picsum.photos/id/1074/600/400" alt="Beach" />
+      </div>
+    </div>
+
+    <div class="lightbox">
+      <span class="close-btn">&times;</span>
+      <img src="" alt="Preview" />
+    </div>
+
+    <script>
+      const photos = document.querySelectorAll(".photo img");
+      const lightbox = document.querySelector(".lightbox");
+      const lightboxImg = lightbox.querySelector("img");
+      const closeBtn = document.querySelector(".close-btn");
+
+      photos.forEach((photo) => {
+        photo.addEventListener("click", () => {
+          lightboxImg.src = photo.src;
+          lightbox.classList.add("active");
+        });
+      });
+
+      closeBtn.addEventListener("click", () => {
+        lightbox.classList.remove("active");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>
